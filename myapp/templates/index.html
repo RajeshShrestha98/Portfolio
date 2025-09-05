@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'contact.css' %}">
+<link rel="stylesheet" href="{% static 'about.css' %}">
+<link rel="stylesheet" href="{% static 'skills.css' %}">
+<link rel="stylesheet" href="{% static 'projects.css' %}">
+<link rel="stylesheet" href="{% static 'gallery.css' %}">
+
+
+{% endblock %}
+{% block content %}
+
+
+
+<section class="hero">
+    <div class="hero-container">
+
+        <div class="hero-text">
+            <h1>
+                {{ hero.title|default:"Hi, I'm" }}
+                <span class="highlight">{{ hero.highlight|default:"Rajesh" }}</span>
+            </h1>
+            <h2>{{ hero.subtitle|default:"Full Stack Developer" }}</h2>
+            {% if hero.description %}
+            <p>{{ hero.description }}</p>
+            {% endif %}
+
+            <a href="{{ hero.button_link }}" class="btn-primary">
+                {{ hero.button_text }}
+            </a>
+        </div>
+
+        {% if hero.image %}
+        <div class="hero-image">
+            <img src="{{ hero.image.url }}" alt="{{ hero.highlight }}">
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% if about %}
+<section class="about">
+    <div class="left">
+        <h1>{{ about.title }}</h1>
+        <h4>{{ about.description }}</h4>
+        <h2>{{ about.name }}</h2>
+    </div>
+
+    <div class="right">
+        <img src="{{ about.image.url }}" alt="{{ about.name }}">
+    </div>
+</section>
+{% else %}
+<p>No Result Found</p>
+{% endif %}
+
+<section class="projects" id="projects">
+    <div class="container">
+        <h2 class="section-title" style="text-align: center;"> 4. Featured Projects</h2>
+        <p class="section-subtitle" style="text-align: center;">Some of my best work with modern web technologies.</p>
+
+        <div class="projects-grid">
+            {% for project in featured_projects %}
+            <div class="project-card">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                <div class="project-info">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatechars:100 }}</p>
+                    <span class="tech">{{ project.technology }}</span>
+                    <div class="project-links">
+                        {% if project.project_url %}
+                        <a href="{{ project.project_url }}" class="btn" target="_blank">View Live</a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn-outline" target="_blank">GitHub</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No featured projects yet. Add some in admin panel!</p>
+            {% endfor %}
+        </div>
+
+       
+    </div>
+</section>
+    <!-- <section>
+  <div class="container">
+        <h2 class="section-title">All Projects</h2>
+        <p class="section-subtitle">Here are some of the projects I’ve built.</p>
+
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                <div class="project-info">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatechars:120 }}</p>
+                    <span class="tech">{{ project.technology }}</span>
+                    <div class="project-links">
+                        {% if project.project_url %}
+                        <a href="{{ project.project_url }}" class="btn" target="_blank">View Live</a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn-outline" target="_blank">GitHub</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No projects available. Please add some from the admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>  -->
+
+
+<section id="skills" class="skills-section">
+    <div class="container">
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skills-grid">
+            {% for skill in skills_section %}
+            <div class="skill-card">
+                {% if skill.icon %}
+                <img src="{{ skill.icon.url }}" alt="{{ skill.name }}" class="skill-icon">
+                {% endif %}
+                <h3>{{ skill.name }}</h3>
+                <div class="progress-bar">
+                    <div class="progress" {{ skill.proficiency }}></div>
+                </div>
+                <p>{{ skill.proficiency }}%</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<section>
+<div class="gallery-section">
+    <h1 style="text-align:center;">My Portfolio Gallery</h1>
+
+    <div class="gallery">
+        {% if images %}
+        {% for img in images %}
+        <div class="gallery-item">
+            <img src="{{ img.image.url }}" alt="{{ img.title }}">
+            {% if img.title %}
+            <div class="gallery-title">{{ img.title }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No Images Here</p>
+        {% endif %}
+    </div>
+</div>
+</section>
+
+
+
+{% endblock %}

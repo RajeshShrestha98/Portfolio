@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css%}
+<link rel="stylesheet" href="{% static 'skills.css' %}">
+{% endblock %}
+
+{% block content %}
+<section id="skills" class="skills-section">
+    <div class="container">
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-card">
+                {% if skill.icon %}
+                <img src="{{ skill.icon.url }}" alt="{{ skill.name }}" class="skill-icon">
+                {% endif %}
+                <h3>{{ skill.name }}</h3>
+                <div class="progress-bar">
+                    <div class="progress" {{ skill.proficiency }}></div>
+                </div>
+                <p>{{ skill.proficiency }}%</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

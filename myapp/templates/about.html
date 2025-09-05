@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% if about %}
+<section class="about">
+    <div class="left">
+        <h1>{{ about.title }}</h1>
+        <h4>{{ about.description }}</h4>
+        <h2>{{ about.name }}</h2>
+    </div>
+
+    <div class="right">
+        <img src="{{ about.image.url }}" alt="{{ about.name }}">
+    </div>
+</section>
+{% else %}
+<p>No Result Found</p>
+{% endif %}
+
+{% endblock %}

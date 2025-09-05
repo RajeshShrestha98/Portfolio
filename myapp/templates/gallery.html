@@ -1,0 +1,29 @@
+{%extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'gallery.css' %}">
+{% endblock %}
+
+{% block title %}Gallery{% endblock %}
+
+{% block content %}
+<div class="gallery-section">
+    <h1 style="text-align:center;">My Portfolio Gallery</h1>
+
+    <div class="gallery">
+        {% if images %}
+        {% for img in images %}
+        <div class="gallery-item">
+            <img src="{{ img.image.url }}" alt="{{ img.title }}">
+            {% if img.title %}
+            <div class="gallery-title">{{ img.title }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No Images Here</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
